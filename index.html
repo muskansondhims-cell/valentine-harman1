@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Harman 💕</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #fde2e4, #fadadd);
+    overflow: hidden;
+    font-family: "Poppins", sans-serif;
+  }
+
+  .card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 40px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+    z-index: 10;
+    width: 320px;
+  }
+
+  h1 {
+    color: #ff5d8f;
+    margin-bottom: 25px;
+    font-size: 24px;
+  }
+
+  button {
+    padding: 12px 26px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 10px;
+  }
+
+  #yes {
+    background: #ff5d8f;
+    color: white;
+  }
+
+  #no {
+    background: #ffd6e0;
+    color: #ff5d8f;
+    position: absolute;
+  }
+
+  .float {
+    position: absolute;
+    animation: floatUp linear infinite;
+    opacity: 0.9;
+  }
+
+  .heart { font-size: 22px; }
+  .bird { font-size: 26px; }
+  .balloon {
+    width: 20px;
+    height: 28px;
+    background: #ffc8dd;
+    border-radius: 50%;
+  }
+
+  @keyframes floatUp {
+    from { transform: translateY(110vh); }
+    to { transform: translateY(-120vh); }
+  }
+
+  canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 5;
+  }
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="card" id="card">
+  <h1>Will you be my Valentine, Harman? 💘</h1>
+  <button id="yes">Yes 💖</button>
+  <button id="no">No 🙈</button>
+</div>
+
+<script>
+  const noBtn = document.getElementById("no");
+  const yesBtn = document.getElementById("yes");
+  const card = document.getElementById("card");
+
+  // NO button runs away
+  noBtn.addEventListener("mouseover", () => {
+    noBtn.style.left = Math.random() * 200 - 100 + "px";
+    noBtn.style.top = Math.random() * 200 - 100 + "px";
+  });
+
+  // Create LOTS of floating elements
+  function createFloat(type) {
+    const el = document.createElement("div");
+    el.classList.add("float");
+
+    if (type === "heart") {
+      el.classList.add("heart");
+      el.innerHTML = "💗";
+    } else if (type === "bird") {
+      el.classList.add("bird");
+      el.innerHTML = "🕊️";
+    } else {
+      el.classList.add("balloon");
+    }
+
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.animationDuration = Math.random() * 4 + 4 + "s";
+
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 9000);
+  }
+
+  // FILL THE SCREEN 💕
+  setInterval(() => createFloat("heart"), 150);
+  setInterval(() => createFloat("balloon"), 220);
+  setInterval(() => createFloat("bird"), 600);
+
+  // Confetti
+  const canvas = document.getElementById("confetti");
+  const ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  let confetti = [];
+
+  function startConfetti() {
+    for (let i = 0; i < 250; i++) {
+      confetti.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 6 + 3,
+        d: Math.random() * 5 + 2,
+        color: `hsl(${Math.random()*360},100%,75%)`
+      });
+    }
+    setInterval(drawConfetti, 20);
+  }
+
+  function drawConfetti() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    confetti.forEach(c => {
+      ctx.beginPath();
+      ctx.arc(c.x, c.y, c.r, 0, Math.PI*2);
+      ctx.fillStyle = c.color;
+      ctx.fill();
+      c.y += c.d;
+      if (c.y > canvas.height) c.y = -10;
+    });
+  }
+
+  yesBtn.addEventListener("click", () => {
+    card.innerHTML = "<h1>Yayyy 💕<br>I love you, Harman 💖</h1>";
+    startConfetti();
+  });
+</script>
+
+</body>
+</html>
